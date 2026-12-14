@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('gil-color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+  <title>Demo Data Notice — GIL LeadPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .notice-shell {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .notice-card {
+      width: min(560px, 100%);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-glow);
+      display: grid;
+      gap: 20px;
+    }
+    .notice-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border: 1px solid color-mix(in srgb, var(--accent-amber) 30%, transparent);
+    }
+    .notice-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .notice-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .notice-points {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .notice-point {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .notice-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="notice-shell">
+    <section class="notice-card" aria-labelledby="notice-heading">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div class="notice-icon-wrap" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <span class="badge badge-amber">DEMO ENVIRONMENT • PREVIEW</span>
+      </div>
+
+      <div>
+        <h1 class="notice-title" id="notice-heading">Demo Data Environment Notice</h1>
+        <p class="notice-desc" style="margin-top:10px">
+          Welcome to <strong>GIL LeadPulse — Lead Distribution &amp; Revenue Intelligence</strong>.
+          Currently, all metrics, campaign figures, and lead pipelines displayed in this dashboard are
+          <strong>simulated demo data</strong> for evaluation and preview purposes.
+        </p>
+      </div>
+
+      <div class="notice-points">
+        <div class="notice-point">
+          <span style="color:var(--accent-emerald);font-weight:700">✓</span>
+          <span>Live production CRM &amp; ad-platform feeds will be integrated shortly.</span>
+        </div>
+        <div class="notice-point">
+          <span style="color:var(--accent-cyan);font-weight:700">✓</span>
+          <span>All analytics modules (ROI Lab, Deep Analysis, Predictive AI) are fully functional.</span>
+        </div>
+        <div class="notice-point">
+          <span style="color:var(--accent-primary);font-weight:700">✓</span>
+          <span>Do not use current demo figures for financial or operational reporting.</span>
+        </div>
+      </div>
+
+      <div class="notice-actions">
+        <span class="mono" style="font-size:0.76rem;color:var(--text-muted)">GIL Analytics • v2.0</span>
+        <a href="index.html" class="btn btn-primary" style="text-decoration:none">
+          <span>Enter Dashboard</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
